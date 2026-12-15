@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-
+import 'add_student_screen.dart';
 class StudentListScreen extends StatelessWidget {
   const StudentListScreen({super.key});
 
@@ -11,6 +11,7 @@ class StudentListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+
       backgroundColor: backgroundColor,
       body: SafeArea(
         child: Column(
@@ -169,7 +170,12 @@ class StudentListScreen extends StatelessWidget {
 
       // Add Student Button
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => AddStudentScreen()),
+          );
+        },
         backgroundColor: primaryColor,
         foregroundColor: Colors.white,
         child: const Icon(Icons.add, size: 30),

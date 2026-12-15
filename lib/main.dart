@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screen/student_list_screen.dart';
+import 'screen/add_student_screen.dart';
 void main() {
   runApp(const MyApp());
 }
@@ -16,7 +17,8 @@ class MyApp extends StatelessWidget {
       title: "Student Management",
 
       home: Scaffold(
-        body:StudentListScreen()
+        body:StudentListScreen(),
+
       ),
     );
   }
