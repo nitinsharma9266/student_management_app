@@ -1,17 +1,139 @@
 
 import 'package:flutter/material.dart';
 import 'add_student_screen.dart';
-class StudentListScreen extends StatelessWidget {
+import 'student_details_screen.dart';
+import '../models/student.dart';
+
+class StudentListScreen extends StatefulWidget {
   const StudentListScreen({super.key});
 
+  @override
+  State<StudentListScreen> createState() => _StudentListScreen();
+}
+
+class _StudentListScreen extends State<StudentListScreen> {
   static const Color primaryColor = Color(0xFF5146E5);
   static const Color secondaryColor = Color(0xFF756BF0);
   static const Color backgroundColor = Color(0xFFF5F6FA);
 
+  List<Student> students = [
+    Student(
+      id: 1,
+      name: "Rahul Kumar",
+      phone: "9876543210",
+      age: 20,
+      email: "rahul@gmail.com",
+      address: "Delhi",
+    ),
+    Student(
+      id: 2,
+      name: "Priya Sharma",
+      phone: "9876543211",
+      age: 21,
+      email: "priya@gmail.com",
+      address: "Noida",
+    ),
+  ];
+
+  // Add Student
+  Future<void> addStudent() async {
+    final newStudent = await Navigator.push<Student>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => AddStudentScreen(
+          studentId: students.isEmpty
+              ? 1
+              : students
+              .map((s) => s.id)
+              .reduce((a, b) => a > b ? a : b) +
+              1,
+        ),
+      ),
+    );
+
+    if (newStudent != null && mounted) {
+      setState(() {
+        students.add(newStudent);
+      });
+    }
+  }
+
+  // Edit Student
+  Future<void> editStudent(Student student) async {
+    final updatedStudent = await Navigator.push<Student>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => AddStudentScreen(
+          studentId: student.id,
+          student: student,
+        ),
+      ),
+    );
+
+    if (updatedStudent != null && mounted) {
+      setState(() {
+        final index = students.indexWhere(
+              (s) => s.id == updatedStudent.id,
+        );
+
+        if (index != -1) {
+          students[index] = updatedStudent;
+        }
+      });
+    }
+  }
+
+  // Delete Student with confirmation
+  void deleteStudent(Student student) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text("Delete Student?"),
+        content: Text(
+          "Are you sure you want to delete ${student.name}?",
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(dialogContext);
+            },
+            child: const Text("Cancel"),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              setState(() {
+                students.removeWhere(
+                      (s) => s.id == student.id,
+                );
+              });
+
+              Navigator.pop(dialogContext);
+            },
+            child: const Text("Delete"),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Edit from Student Details Screen
+  Future<void> editStudentFromDetails(Student student) async {
+    Navigator.pop(context);
+    await editStudent(student);
+  }
+
+  // Delete from Student Details Screen
+  void deleteStudentFromDetails(Student student) {
+    setState(() {
+      students.removeWhere((s) => s.id == student.id);
+    });
+
+    Navigator.pop(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       backgroundColor: backgroundColor,
       body: SafeArea(
         child: Column(
@@ -40,7 +162,6 @@ class StudentListScreen extends StatelessWidget {
                     size: 48,
                   ),
                   const SizedBox(width: 12),
-
                   const Expanded(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -65,7 +186,6 @@ class StudentListScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-
                   const Icon(
                     Icons.notifications_none,
                     color: Colors.white,
@@ -113,55 +233,38 @@ class StudentListScreen extends StatelessWidget {
 
             // Student List
             Expanded(
-              child: ListView(
+              child: ListView.builder(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                children: const [
-                  StudentCard(
-                    name: "Rohit Kumar",
-                    id: 4,
-                    age: 23,
-                    email: "rohit4@gmail.com",
-                    phone: "9012345678",
-                    avatarColor: Color(0xFFE1D9FF),
-                    textColor: Color(0xFF6548D8),
-                  ),
-                  StudentCard(
-                    name: "Priya Sharma",
-                    id: 5,
-                    age: 21,
-                    email: "priya5@gmail.com",
-                    phone: "9012345679",
-                    avatarColor: Color(0xFFFBD7EB),
-                    textColor: Color(0xFFD62980),
-                  ),
-                  StudentCard(
-                    name: "Aman Verma",
-                    id: 6,
-                    age: 22,
-                    email: "aman6@gmail.com",
-                    phone: "9012345680",
-                    avatarColor: Color(0xFFD5EAFE),
-                    textColor: Color(0xFF1768B5),
-                  ),
-                  StudentCard(
-                    name: "Neha Singh",
-                    id: 7,
-                    age: 20,
-                    email: "neha7@gmail.com",
-                    phone: "9012345681",
-                    avatarColor: Color(0xFFD0F3E8),
-                    textColor: Color(0xFF15966D),
-                  ),
-                  StudentCard(
-                    name: "Rahul Gupta",
-                    id: 8,
-                    age: 24,
-                    email: "rahul8@gmail.com",
-                    phone: "9012345682",
-                    avatarColor: Color(0xFFFFE0C8),
-                    textColor: Color(0xFFB95616),
-                  ),
-                ],
+                itemCount: students.length,
+                itemBuilder: (context, index) {
+                  final student = students[index];
+
+                  return StudentCard(
+                    student: student,
+                    avatarColor: const Color(0xFFE1D9FF),
+                    textColor: const Color(0xFF6548D8),
+
+                    // Card Edit
+                    onEdit: () {
+                      editStudent(student);
+                    },
+
+                    // Card Delete
+                    onDelete: () {
+                      deleteStudent(student);
+                    },
+
+                    // Details Screen Edit
+                    onDetailsEdit: () {
+                      editStudentFromDetails(student);
+                    },
+
+                    // Details Screen Delete
+                    onDetailsDelete: () {
+                      deleteStudentFromDetails(student);
+                    },
+                  );
+                },
               ),
             ),
           ],
@@ -170,12 +273,7 @@ class StudentListScreen extends StatelessWidget {
 
       // Add Student Button
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => AddStudentScreen()),
-          );
-        },
+        onPressed: addStudent,
         backgroundColor: primaryColor,
         foregroundColor: Colors.white,
         child: const Icon(Icons.add, size: 30),
@@ -208,23 +306,24 @@ class StudentListScreen extends StatelessWidget {
 
 // Student Card Widget
 class StudentCard extends StatelessWidget {
-  final String name;
-  final int id;
-  final int age;
-  final String email;
-  final String phone;
+  final Student student;
   final Color avatarColor;
   final Color textColor;
 
+  final VoidCallback onEdit;
+  final VoidCallback onDelete;
+  final VoidCallback onDetailsEdit;
+  final VoidCallback onDetailsDelete;
+
   const StudentCard({
     super.key,
-    required this.name,
-    required this.id,
-    required this.age,
-    required this.email,
-    required this.phone,
+    required this.student,
     required this.avatarColor,
     required this.textColor,
+    required this.onEdit,
+    required this.onDelete,
+    required this.onDetailsEdit,
+    required this.onDetailsDelete,
   });
 
   @override
@@ -236,99 +335,116 @@ class StudentCard extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          children: [
-            // Avatar
-            CircleAvatar(
-              radius: 24,
-              backgroundColor: avatarColor,
-              child: Text(
-                name[0],
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: textColor,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => StudentDetailsScreen(
+                student: student,
+                onEdit: onDetailsEdit,
+                onDelete: onDetailsDelete,
+              ),
+            ),
+          );
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              // Avatar
+              CircleAvatar(
+                radius: 24,
+                backgroundColor: avatarColor,
+                child: Text(
+                  student.name.isNotEmpty
+                      ? student.name[0].toUpperCase()
+                      : "?",
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: textColor,
+                  ),
                 ),
               ),
-            ),
 
-            const SizedBox(width: 12),
+              const SizedBox(width: 12),
 
-            // Student Details
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    name,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF222B45),
+              // Student Details
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      student.name,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF222B45),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-
-                  Text(
-                    "ID: $id  |  Age: $age",
-                    style: const TextStyle(fontSize: 13),
-                  ),
-
-                  const SizedBox(height: 5),
-
-                  Row(
-                    children: [
-                      const Icon(Icons.email_outlined, size: 15),
-                      const SizedBox(width: 4),
-                      Expanded(
-                        child: Text(
-                          email,
-                          overflow: TextOverflow.ellipsis,
+                    const SizedBox(height: 4),
+                    Text(
+                      "ID: ${student.id}  |  Age: ${student.age}",
+                      style: const TextStyle(fontSize: 13),
+                    ),
+                    const SizedBox(height: 5),
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.email_outlined,
+                          size: 15,
+                        ),
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: Text(
+                            student.email,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.phone_outlined,
+                          size: 15,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          student.phone,
                           style: const TextStyle(fontSize: 12),
                         ),
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 4),
-
-                  Row(
-                    children: [
-                      const Icon(Icons.phone_outlined, size: 15),
-                      const SizedBox(width: 4),
-                      Text(
-                        phone,
-                        style: const TextStyle(fontSize: 12),
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
 
-            // Edit Button
-            IconButton(
-              onPressed: () {},
-              icon: const Icon(
-                Icons.edit,
-                color: Color(0xFF2458D3),
+              // Edit Button
+              IconButton(
+                onPressed: onEdit,
+                icon: const Icon(
+                  Icons.edit,
+                  color: Color(0xFF2458D3),
+                ),
               ),
-            ),
 
-            // Delete Button
-            IconButton(
-              onPressed: () {},
-              icon: const Icon(
-                Icons.delete_outline,
-                color: Color(0xFFE74C3C),
+              // Delete Button
+              IconButton(
+                onPressed: onDelete,
+                icon: const Icon(
+                  Icons.delete_outline,
+                  color: Color(0xFFE74C3C),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
-

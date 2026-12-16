@@ -1,7 +1,14 @@
 
 import 'package:flutter/material.dart';
+import '../models/student.dart';
+
 class AddStudentScreen extends StatefulWidget {
-  const AddStudentScreen({super.key});
+  final int studentId;
+  final Student? student;
+  const AddStudentScreen({
+    super.key,
+    required this.studentId,this.student
+  });
 
   @override
   State<AddStudentScreen> createState() => _AddStudentScreenState();
@@ -20,6 +27,19 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
 
 
   final _formKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+    super.initState();
+
+    if (widget.student != null) {
+      nameController.text = widget.student!.name;
+      emailController.text = widget.student!.email;
+      phoneController.text = widget.student!.phone;
+      ageController.text = widget.student!.age.toString();
+      addressController.text = widget.student!.address;
+    }
+  }
 
   @override
   void dispose() {
@@ -279,11 +299,16 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
                     child: ElevatedButton.icon(
                       onPressed: () {
                         if (_formKey.currentState!.validate()) {
-                          debugPrint("Name: ${nameController.text}");
-                          debugPrint("Email: ${emailController.text}");
-                          debugPrint("Phone: ${phoneController.text}");
-                          debugPrint("Age: ${ageController.text}");
-                          debugPrint("Address: ${addressController.text}");
+                          final newStudent = Student(
+                            id: widget.student?.id ?? widget.studentId,
+                            name: nameController.text.trim(),
+                            email: emailController.text.trim(),
+                            phone: phoneController.text.trim(),
+                            age: int.parse(ageController.text),
+                            address: addressController.text.trim(),
+                          );
+
+                          Navigator.pop(context, newStudent);
                         }
                       },
                       icon: const Icon(Icons.save_outlined),
