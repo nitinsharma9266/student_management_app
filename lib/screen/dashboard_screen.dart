@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -20,47 +19,590 @@ class DashboardScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: backgroundColor,
-      appBar: AppBar(
-        elevation: 0,
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: const Icon(
-            Icons.menu,
-            color: Colors.white,
-          ),
-        ),
-      ),
-
       body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: Container(
-                height: 240,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      primaryPurpleColor,
-                      secondaryColor,
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: const BorderRadius.only(
-                    bottomLeft: Radius.circular(50),
-                    bottomRight: Radius.circular(50),
-                    topRight: Radius.circular(50),
-                    topLeft: Radius.circular(50),
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(20.0),
+                  child: Container(
+                    height: 200,
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12.0),
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [primaryPurpleColor, secondaryColor],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      borderRadius: BorderRadius.only(
+                        bottomLeft: Radius.circular(50),
+                        bottomRight: Radius.circular(50),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              IconButton(
+                                onPressed: () {},
+                                icon: const Icon(
+                                  Icons.menu,
+                                  color: Colors.white,
+                                ),
+                              ),
+
+                              IconButton(
+                                onPressed: () {
+                                  'Notification Icon Clicked!';
+                                },
+                                icon: Icon(
+                                  Icons.notifications_none,
+                                  size: 30,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 16),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Dashboard',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 30,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  Text(
+                                    'Student Management System',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.normal,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Expanded(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    Icon(
+                                      Icons.school,
+                                      size: 90,
+                                      color: Color(0xFFD9C8FF),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
-              ),
+                SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Card(
+                        color: Color(0xFFF0EAFE),
+                        surfaceTintColor: Colors.transparent,
+                        child: Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.groups,
+                                size: 38,
+                                color: Color(0xFF6548E8),
+                              ),
+                              SizedBox(width: 8),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Total Students',
+                                    style: TextStyle(
+                                      color: Color(0xFF10152C),
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.normal,
+                                    ),
+                                  ),
+                                  Text(
+                                    '12',
+                                    style: TextStyle(
+                                      color: Color(0xFF10152C),
+                                      fontSize: 30,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Card(
+                        color: Color(0xFFE6F9EB),
+                        surfaceTintColor: Colors.transparent,
+                        child: Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.verified,
+                                size: 38,
+                                color: Color(0xFF22C55E),
+                              ),
+                              SizedBox(width: 8),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Active Students',
+                                    style: TextStyle(
+                                      color: Color(0xFF10152C),
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.normal,
+                                    ),
+                                  ),
+                                  Text(
+                                    '10',
+                                    style: TextStyle(
+                                      color: Color(0xFF10152C),
+                                      fontSize: 30,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Card(
+                        color: Color(0xFFFFF0E3),
+                        surfaceTintColor: Colors.transparent,
+                        child: Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.person_add_alt_1,
+                                size: 38,
+                                color: Color(0xFFF97316),
+                              ),
+                              SizedBox(width: 8),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'New Students',
+                                    style: TextStyle(
+                                      color: Color(0xFF10152C),
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.normal,
+                                    ),
+                                  ),
+                                  Text(
+                                    '2',
+                                    style: TextStyle(
+                                      color: Color(0xFF10152C),
+                                      fontSize: 30,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Card(
+                        color: Color(0xFFE6F1FF),
+                        surfaceTintColor: Colors.transparent,
+                        child: Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.school,
+                                size: 38,
+                                color: Color(0xFF3B82F6),
+                              ),
+                              SizedBox(width: 8),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Male Students',
+                                    style: TextStyle(
+                                      color: Color(0xFF10152C),
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.normal,
+                                    ),
+                                  ),
+                                  Text(
+                                    '7',
+                                    style: TextStyle(
+                                      color: Color(0xFF10152C),
+                                      fontSize: 30,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 10),
+                Card(
+                  color: Color(0xFFFCE8F1),
+                  surfaceTintColor: Colors.transparent,
+                  child: Padding(
+                    padding: const EdgeInsets.all(12.0),
+                    child: Row(
+                      children: [
+                        Icon(Icons.person_2_outlined, size: 38, color: Color(0xFFEC4899)),
+                        SizedBox(width: 8),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Female Students',
+                              style: TextStyle(
+                                color: Color(0xFF10152C),
+                                fontSize: 15,
+                                fontWeight: FontWeight.normal,
+                              ),
+                            ),
+                            Text(
+                              '5',
+                              style: TextStyle(
+                                color: Color(0xFF10152C),
+                                fontSize: 30,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(height: 10,),
+                Text(
+                  'Quick Actions',
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF10152C),
+                  ),
+                ),
+                SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Card(
+                        color: Color(0xFFEDE5FF),
+                        surfaceTintColor: Colors.transparent,
+                        child: Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: Column(
+                           mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Icon(
+                                size: 36,
+                                Icons.add_circle,
+                                color: Color(0xFF6548E8),
+                              ),
+                              Text(
+                                "Add Students",
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Color(0xFF10152C),
+                                  fontWeight: FontWeight.normal,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Card(
+                        color: Color(0xFFE3EEFF),
+                        surfaceTintColor: Colors.transparent,
+                        child: Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Icon(
+                                size: 36,
+                                Icons.groups,
+                                color: Color(0xFF3B82F6),
+                              ),
+                              Text(
+                                "View Students",
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Color(0xFF10152C),
+                                  fontWeight: FontWeight.normal,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Card(
+                        color: Color(0xFFE4F8EA),
+                        surfaceTintColor: Colors.transparent,
+                        child: Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Icon(
+                                size: 36,
+                                Icons.search,
+                                color: Color(0xFF22C55E),
+                              ),
+                              Text(
+                                "Search Students",
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Color(0xFF10152C),
+                                  fontWeight: FontWeight.normal,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Card(
+                        color: Color(0xFFFFF0E3),
+                        surfaceTintColor: Colors.transparent,
+                        child: Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Icon(
+                                size: 36,
+                                Icons.filter_alt_outlined,
+                                color: Color(0xFFF97315),
+                              ),
+                              Text(
+                                "Filter Students",
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Color(0xFF10152C),
+                                  fontWeight: FontWeight.normal,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 10,),
+                // Row(
+                //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //   children: [
+                //     Text(
+                //       'Recent Students',
+                //       style: TextStyle(
+                //         fontSize: 22,
+                //         fontWeight: FontWeight.bold,
+                //         color: Color(0xFF10152C),
+                //       ),
+                //     ),
+                //     TextButton.icon(
+                //         onPressed: (){},
+                //         label:Text("View All >",style: TextStyle(color: Color(0xFF6548E8),),
+                //     ),
+                //     ),
+                //   ],
+                // ),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Recent Students',
+                      style: TextStyle(
+                        color: primaryTextColor,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        debugPrint('View All Clicked!');
+                      },
+                      child: const Row(
+                        children: [
+                          Text(
+                            'View All',
+                            style: TextStyle(
+                              color: primaryPurpleColor,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          SizedBox(width: 4),
+                          Icon(
+                            Icons.chevron_right,
+                            color: primaryPurpleColor,
+                            size: 18,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+
+                // Card 1: Rahul Kumar
+                Card(
+                  color: cardBackgroundColor,
+                  surfaceTintColor: Colors.transparent,
+                  elevation: 1,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    side: const BorderSide(color: borderColor, width: 1),
+                  ),
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                    leading: const CircleAvatar(
+                      radius: 24,
+                      backgroundColor: Color(0xFFECE8FF),
+                      child: Text(
+                        'R',
+                        style: TextStyle(
+                          color: primaryPurpleColor,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    title: const Text(
+                      'Rahul Kumar',
+                      style: TextStyle(
+                        color: primaryTextColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    subtitle: const Text(
+                      'ID: 1  |  Age: 20',
+                      style: TextStyle(
+                        color: secondaryTextColor,
+                        fontSize: 13,
+                      ),
+                    ),
+                    trailing: const Icon(
+                      Icons.chevron_right,
+                      color: secondaryTextColor,
+                    ),
+                    onTap: () {
+                      debugPrint('Rahul Kumar Clicked!');
+                    },
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
+                // Card 2: Priya Sharma
+                Card(
+                  color: cardBackgroundColor,
+                  surfaceTintColor: Colors.transparent,
+                  elevation: 1,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    side: const BorderSide(color: borderColor, width: 1),
+                  ),
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                    leading: const CircleAvatar(
+                      radius: 24,
+                      backgroundColor: Color(0xFFECE8FF),
+                      child: Text(
+                        'P',
+                        style: TextStyle(
+                          color: primaryPurpleColor,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    title: const Text(
+                      'Priya Sharma',
+                      style: TextStyle(
+                        color: primaryTextColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    subtitle: const Text(
+                      'ID: 2  |  Age: 21',
+                      style: TextStyle(
+                        color: secondaryTextColor,
+                        fontSize: 13,
+                      ),
+                    ),
+                    trailing: const Icon(
+                      Icons.chevron_right,
+                      color: secondaryTextColor,
+                    ),
+                    onTap: () {
+                      debugPrint('Priya Sharma Clicked!');
+                    },
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
