@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'student_list_screen.dart';
+import 'add_student_screen.dart';
 
-class DashboardScreen extends StatelessWidget {
+class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
 
   static const Color primaryPurpleColor = Color(0xFF6548E8);
@@ -15,10 +17,80 @@ class DashboardScreen extends StatelessWidget {
   static const Color blue = Color(0xFF3B82F6);
   static const Color pink = Color(0xFFEC4899);
 
+
+  @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  int selectedIndex = 0;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: backgroundColor,
+      backgroundColor: DashboardScreen.backgroundColor,
+      bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: DashboardScreen.cardBackgroundColor,
+        selectedItemColor: DashboardScreen.primaryPurpleColor,
+        unselectedItemColor: DashboardScreen.secondaryTextColor,
+
+        // onTap: (index) {
+        //   setState(() {
+        //     selectedIndex = index;
+        //   });
+        // },
+        onTap: (index) {
+          if (index == 0) {
+            setState(() {
+              selectedIndex = 0;
+            });
+          }
+          else if (index == 1) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const StudentListScreen(),
+              ),
+            );
+          }
+          else if (index == 2) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const AddStudentScreen(
+                  studentId: 3,
+                ),
+              ),
+            );
+          }
+          else if (index == 3) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Profile Screen will be added later'),
+              ),
+            );
+          }
+        },
+        currentIndex: selectedIndex, items: [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Dashboard',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.groups_sharp),
+            label: 'Students',
+          ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.add_box_rounded),
+          label: 'Add Students',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.perm_identity_sharp),
+          label: 'Profile',
+        ),
+
+        ],
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -34,7 +106,7 @@ class DashboardScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(12.0),
                     decoration: const BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [primaryPurpleColor, secondaryColor],
+                        colors: [DashboardScreen.primaryPurpleColor, DashboardScreen.secondaryColor],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
@@ -102,9 +174,10 @@ class DashboardScreen extends StatelessWidget {
                                   children: [
                                     Icon(
                                       Icons.school,
+                                      color: Colors.white,
                                       size: 90,
-                                      color: Color(0xFFD9C8FF),
                                     ),
+
                                   ],
                                 ),
                               ),
@@ -339,25 +412,38 @@ class DashboardScreen extends StatelessWidget {
                       child: Card(
                         color: Color(0xFFEDE5FF),
                         surfaceTintColor: Colors.transparent,
-                        child: Padding(
-                          padding: const EdgeInsets.all(12.0),
-                          child: Column(
-                           mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Icon(
-                                size: 36,
-                                Icons.add_circle,
-                                color: Color(0xFF6548E8),
-                              ),
-                              Text(
-                                "Add Students",
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: Color(0xFF10152C),
-                                  fontWeight: FontWeight.normal,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => AddStudentScreen(
+                                  studentId: 3,
                                 ),
                               ),
-                            ],
+                            );
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.all(12.0),
+                            child: Column(
+                             mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Icon(
+                                  size: 36,
+                                  Icons.add_circle,
+                                  color: Color(0xFF6548E8),
+                                ),
+                                Text(
+                                  "Add Students",
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: Color(0xFF10152C),
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -366,25 +452,36 @@ class DashboardScreen extends StatelessWidget {
                       child: Card(
                         color: Color(0xFFE3EEFF),
                         surfaceTintColor: Colors.transparent,
-                        child: Padding(
-                          padding: const EdgeInsets.all(12.0),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Icon(
-                                size: 36,
-                                Icons.groups,
-                                color: Color(0xFF3B82F6),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const StudentListScreen(),
                               ),
-                              Text(
-                                "View Students",
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: Color(0xFF10152C),
-                                  fontWeight: FontWeight.normal,
+                            );
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.all(12.0),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Icon(
+                                  size: 36,
+                                  Icons.groups,
+                                  color: Color(0xFF3B82F6),
                                 ),
-                              ),
-                            ],
+                                Text(
+                                  "View Students",
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: Color(0xFF10152C),
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -471,21 +568,26 @@ class DashboardScreen extends StatelessWidget {
                     const Text(
                       'Recent Students',
                       style: TextStyle(
-                        color: primaryTextColor,
+                        color: DashboardScreen.primaryTextColor,
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     TextButton(
                       onPressed: () {
-                        debugPrint('View All Clicked!');
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const StudentListScreen(),
+                          ),
+                        );
                       },
                       child: const Row(
                         children: [
                           Text(
                             'View All',
                             style: TextStyle(
-                              color: primaryPurpleColor,
+                              color: DashboardScreen.primaryPurpleColor,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
@@ -493,7 +595,7 @@ class DashboardScreen extends StatelessWidget {
                           SizedBox(width: 4),
                           Icon(
                             Icons.chevron_right,
-                            color: primaryPurpleColor,
+                            color: DashboardScreen.primaryPurpleColor,
                             size: 18,
                           ),
                         ],
@@ -505,12 +607,12 @@ class DashboardScreen extends StatelessWidget {
 
                 // Card 1: Rahul Kumar
                 Card(
-                  color: cardBackgroundColor,
+                  color: DashboardScreen.cardBackgroundColor,
                   surfaceTintColor: Colors.transparent,
                   elevation: 1,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
-                    side: const BorderSide(color: borderColor, width: 1),
+                    side: const BorderSide(color: DashboardScreen.borderColor, width: 1),
                   ),
                   child: ListTile(
                     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -520,7 +622,7 @@ class DashboardScreen extends StatelessWidget {
                       child: Text(
                         'R',
                         style: TextStyle(
-                          color: primaryPurpleColor,
+                          color: DashboardScreen.primaryPurpleColor,
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
@@ -529,7 +631,7 @@ class DashboardScreen extends StatelessWidget {
                     title: const Text(
                       'Rahul Kumar',
                       style: TextStyle(
-                        color: primaryTextColor,
+                        color: DashboardScreen.primaryTextColor,
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -537,13 +639,13 @@ class DashboardScreen extends StatelessWidget {
                     subtitle: const Text(
                       'ID: 1  |  Age: 20',
                       style: TextStyle(
-                        color: secondaryTextColor,
+                        color: DashboardScreen.secondaryTextColor,
                         fontSize: 13,
                       ),
                     ),
                     trailing: const Icon(
                       Icons.chevron_right,
-                      color: secondaryTextColor,
+                      color: DashboardScreen.secondaryTextColor,
                     ),
                     onTap: () {
                       debugPrint('Rahul Kumar Clicked!');
@@ -555,12 +657,12 @@ class DashboardScreen extends StatelessWidget {
 
                 // Card 2: Priya Sharma
                 Card(
-                  color: cardBackgroundColor,
+                  color: DashboardScreen.cardBackgroundColor,
                   surfaceTintColor: Colors.transparent,
                   elevation: 1,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
-                    side: const BorderSide(color: borderColor, width: 1),
+                    side: const BorderSide(color: DashboardScreen.borderColor, width: 1),
                   ),
                   child: ListTile(
                     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -570,7 +672,7 @@ class DashboardScreen extends StatelessWidget {
                       child: Text(
                         'P',
                         style: TextStyle(
-                          color: primaryPurpleColor,
+                          color: DashboardScreen.primaryPurpleColor,
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
@@ -579,7 +681,7 @@ class DashboardScreen extends StatelessWidget {
                     title: const Text(
                       'Priya Sharma',
                       style: TextStyle(
-                        color: primaryTextColor,
+                        color: DashboardScreen.primaryTextColor,
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -587,13 +689,13 @@ class DashboardScreen extends StatelessWidget {
                     subtitle: const Text(
                       'ID: 2  |  Age: 21',
                       style: TextStyle(
-                        color: secondaryTextColor,
+                        color: DashboardScreen.secondaryTextColor,
                         fontSize: 13,
                       ),
                     ),
                     trailing: const Icon(
                       Icons.chevron_right,
-                      color: secondaryTextColor,
+                      color: DashboardScreen.secondaryTextColor,
                     ),
                     onTap: () {
                       debugPrint('Priya Sharma Clicked!');
