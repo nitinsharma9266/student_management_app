@@ -5,9 +5,11 @@ import '../models/student.dart';
 class AddStudentScreen extends StatefulWidget {
   final int studentId;
   final Student? student;
+
   const AddStudentScreen({
     super.key,
-    required this.studentId,this.student
+    required this.studentId,
+    this.student,
   });
 
   @override
@@ -15,7 +17,6 @@ class AddStudentScreen extends StatefulWidget {
 }
 
 class _AddStudentScreenState extends State<AddStudentScreen> {
-
   static const Color primaryColor = Color(0xFF5146E5);
   static const Color secondaryColor = Color(0xFF756BF0);
 
@@ -25,6 +26,8 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
   final ageController = TextEditingController();
   final addressController = TextEditingController();
 
+  String selectedGender = "Male";
+  bool isActive = true;
 
   final _formKey = GlobalKey<FormState>();
 
@@ -38,6 +41,9 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
       phoneController.text = widget.student!.phone;
       ageController.text = widget.student!.age.toString();
       addressController.text = widget.student!.address;
+
+      selectedGender = widget.student!.gender;
+      isActive = widget.student!.isActive;
     }
   }
 
@@ -54,6 +60,8 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isEditing = widget.student != null;
+
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -65,7 +73,7 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
             color: Colors.black,
           ),
         ),
-        title: const Text("Add Student"),
+        title: Text(isEditing ? "Edit Student" : "Add Student"),
       ),
 
       body: SafeArea(
@@ -91,7 +99,7 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
                       bottomRight: Radius.circular(24),
                     ),
                   ),
-                  child: const Row(
+                  child: Row(
                     children: [
                       Expanded(
                         child: Column(
@@ -100,8 +108,8 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
                           children: [
                             Center(
                               child: Text(
-                                "Add Student",
-                                style: TextStyle(
+                                isEditing ? "Edit Student" : "Add Student",
+                                style: const TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                   color: Colors.white,
@@ -149,6 +157,7 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
 
                 const SizedBox(height: 20),
 
+                // Name
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: TextFormField(
@@ -173,6 +182,7 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
 
                 const SizedBox(height: 20),
 
+                // Email
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: TextFormField(
@@ -202,6 +212,7 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
 
                 const SizedBox(height: 20),
 
+                // Phone
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: TextFormField(
@@ -231,6 +242,7 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
 
                 const SizedBox(height: 20),
 
+                // Age
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: TextFormField(
@@ -262,6 +274,7 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
 
                 const SizedBox(height: 20),
 
+                // Address
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: TextFormField(
@@ -292,6 +305,63 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
 
                 const SizedBox(height: 20),
 
+                // Gender Dropdown
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: DropdownButtonFormField<String>(
+                    value: selectedGender,
+                    decoration: InputDecoration(
+                      labelText: "Gender",
+                      prefixIcon: const Icon(Icons.people_outline),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    items: ["Male", "Female", "Other"].map((gender) {
+                      return DropdownMenuItem(
+                        value: gender,
+                        child: Text(gender),
+                      );
+                    }).toList(),
+                    onChanged: (value) {
+                      if (value != null) {
+                        setState(() {
+                          selectedGender = value;
+                        });
+                      }
+                    },
+                  ),
+                ),
+
+                const SizedBox(height: 12),
+
+                // Active Status
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.grey.shade400),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: SwitchListTile(
+                      title: const Text("Student Status"),
+                      subtitle: Text(
+                        isActive ? "Active" : "Inactive",
+                      ),
+                      value: isActive,
+                      activeThumbColor: primaryColor,
+                      onChanged: (value) {
+                        setState(() {
+                          isActive = value;
+                        });
+                      },
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 20),
+
+                // Save Button
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: SizedBox(
@@ -306,13 +376,18 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
                             phone: phoneController.text.trim(),
                             age: int.parse(ageController.text),
                             address: addressController.text.trim(),
+                            gender: selectedGender,
+                            isActive: isActive,
+                            createdAt: widget.student?.createdAt ?? DateTime.now(),
                           );
 
                           Navigator.pop(context, newStudent);
                         }
                       },
                       icon: const Icon(Icons.save_outlined),
-                      label: const Text("Save Student"),
+                      label: Text(
+                        isEditing ? "Update Student" : "Save Student",
+                      ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: primaryColor,
                         foregroundColor: Colors.white,
@@ -330,3 +405,4 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
     );
   }
 }
+

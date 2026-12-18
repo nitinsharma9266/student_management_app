@@ -5,7 +5,18 @@ import 'student_details_screen.dart';
 import '../models/student.dart';
 
 class StudentListScreen extends StatefulWidget {
-  const StudentListScreen({super.key});
+  final List<Student> students;
+  final Future<void> Function() onAddStudent;
+  final Future<void> Function(Student) onEditStudent;
+  final void Function(Student) onDeleteStudent;
+
+  const StudentListScreen({
+    super.key,
+    required this.students,
+    required this.onAddStudent,
+    required this.onEditStudent,
+    required this.onDeleteStudent,
+  });
 
   @override
   State<StudentListScreen> createState() => _StudentListScreen();
@@ -16,71 +27,16 @@ class _StudentListScreen extends State<StudentListScreen> {
   static const Color secondaryColor = Color(0xFF756BF0);
   static const Color backgroundColor = Color(0xFFF5F6FA);
 
-  List<Student> students = [
-    Student(
-      id: 1,
-      name: "Rahul Kumar",
-      phone: "9876543210",
-      age: 20,
-      email: "rahul@gmail.com",
-      address: "Delhi",
-    ),
-    Student(
-      id: 2,
-      name: "Priya Sharma",
-      phone: "9876543211",
-      age: 21,
-      email: "priya@gmail.com",
-      address: "Noida",
-    ),
-  ];
+  List<Student> get students => widget.students;
 
   // Add Student
   Future<void> addStudent() async {
-    final newStudent = await Navigator.push<Student>(
-      context,
-      MaterialPageRoute(
-        builder: (context) => AddStudentScreen(
-          studentId: students.isEmpty
-              ? 1
-              : students
-              .map((s) => s.id)
-              .reduce((a, b) => a > b ? a : b) +
-              1,
-        ),
-      ),
-    );
-
-    if (newStudent != null && mounted) {
-      setState(() {
-        students.add(newStudent);
-      });
-    }
+    await widget.onAddStudent();
   }
 
   // Edit Student
   Future<void> editStudent(Student student) async {
-    final updatedStudent = await Navigator.push<Student>(
-      context,
-      MaterialPageRoute(
-        builder: (context) => AddStudentScreen(
-          studentId: student.id,
-          student: student,
-        ),
-      ),
-    );
-
-    if (updatedStudent != null && mounted) {
-      setState(() {
-        final index = students.indexWhere(
-              (s) => s.id == updatedStudent.id,
-        );
-
-        if (index != -1) {
-          students[index] = updatedStudent;
-        }
-      });
-    }
+    await widget.onEditStudent(student);
   }
 
   // Delete Student with confirmation
@@ -101,13 +57,11 @@ class _StudentListScreen extends State<StudentListScreen> {
           ),
           ElevatedButton(
             onPressed: () {
-              setState(() {
-                students.removeWhere(
-                      (s) => s.id == student.id,
-                );
-              });
-
               Navigator.pop(dialogContext);
+              widget.onDeleteStudent(student);
+              if (mounted) {
+                setState(() {});
+              }
             },
             child: const Text("Delete"),
           ),
@@ -124,17 +78,30 @@ class _StudentListScreen extends State<StudentListScreen> {
 
   // Delete from Student Details Screen
   void deleteStudentFromDetails(Student student) {
-    setState(() {
-      students.removeWhere((s) => s.id == student.id);
-    });
-
     Navigator.pop(context);
+    widget.onDeleteStudent(student);
+
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: backgroundColor,
+      appBar: AppBar(
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: const Icon(
+            Icons.arrow_back,
+            color: Colors.black,
+          ),
+        ),
+        // title: const Text("Add Student"),
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -280,26 +247,26 @@ class _StudentListScreen extends State<StudentListScreen> {
       ),
 
       // Bottom Navigation
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 0,
-        selectedItemColor: primaryColor,
-        unselectedItemColor: Colors.blueGrey,
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.people_alt_outlined),
-            activeIcon: Icon(Icons.people),
-            label: "Students",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person_add_alt_1),
-            label: "Add Student",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.account_circle_outlined),
-            label: "Profile",
-          ),
-        ],
-      ),
+      // bottomNavigationBar: BottomNavigationBar(
+      //   currentIndex: 0,
+      //   selectedItemColor: primaryColor,
+      //   unselectedItemColor: Colors.blueGrey,
+      //   items: const [
+      //     BottomNavigationBarItem(
+      //       icon: Icon(Icons.people_alt_outlined),
+      //       activeIcon: Icon(Icons.people),
+      //       label: "Students",
+      //     ),
+      //     BottomNavigationBarItem(
+      //       icon: Icon(Icons.person_add_alt_1),
+      //       label: "Add Student",
+      //     ),
+      //     BottomNavigationBarItem(
+      //       icon: Icon(Icons.account_circle_outlined),
+      //       label: "Profile",
+      //     ),
+      //   ],
+      // ),
     );
   }
 }
