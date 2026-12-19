@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 import '../models/profile.dart';
@@ -92,7 +93,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           },
           icon: const Icon(Icons.arrow_back, color: Colors.black),
         ),
-        title: Text("My Profile"),
+        title: const Text("My Profile"),
       ),
       body: SingleChildScrollView(
         child: Container(
@@ -138,7 +139,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 // Student Name
                 Text(
                   profile.name,
-                  style: TextStyle(
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
                     fontSize: 27,
                     fontWeight: FontWeight.bold,
                     color: Colors.black,
@@ -155,14 +157,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(25),
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(
                       horizontal: 22,
                       vertical: 9,
                     ),
                     child: Text(
                       "Student",
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 16,
                         color: ProfileScreen.primaryColor,
                         fontWeight: FontWeight.bold,
@@ -170,17 +172,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                 ),
-                SizedBox(height: 15),
+                const SizedBox(height: 15),
 
                 Card(
                   elevation: 5,
-
                   child: Padding(
                     padding: const EdgeInsets.all(10.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
+                        const Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             CircleAvatar(
@@ -188,17 +189,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               child: Icon(Icons.perm_identity),
                             ),
                             SizedBox(width: 10),
-                            Text(
-                              "Personal Information",
-                              style: TextStyle(
-                                fontSize: 22,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.deepPurpleAccent,
+                            Expanded(
+                              child: Text(
+                                "Personal Information",
+                                style: TextStyle(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.deepPurpleAccent,
+                                ),
                               ),
                             ),
                           ],
                         ),
-                        SizedBox(height: 15),
+                        const SizedBox(height: 15),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -207,9 +210,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               size: 26,
                               color: Color(0xFF45405A),
                             ),
-
                             const SizedBox(width: 10),
-
                             const Text(
                               "Full Name",
                               style: TextStyle(
@@ -217,22 +218,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 color: Colors.black,
                               ),
                             ),
-
-                            const Spacer(),
-
-                            Text(
-                              profile.name,
-                              style: const TextStyle(
-                                fontSize: 17,
-                                color: Colors.black,
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Text(
+                                profile.name,
+                                textAlign: TextAlign.end,
+                                softWrap: true,
+                                style: const TextStyle(
+                                  fontSize: 17,
+                                  color: Colors.black,
+                                ),
                               ),
                             ),
                           ],
                         ),
 
-                        Divider(height: 15, thickness: 1, color: Colors.grey),
+                        const Divider(height: 15, thickness: 1, color: Colors.grey),
 
-                        SizedBox(height: 15),
+                        const SizedBox(height: 15),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -241,32 +244,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               size: 26,
                               color: Color(0xFF45405A),
                             ),
-
                             const SizedBox(width: 10),
-
                             const Text(
                               "Email",
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 17,
                                 color: Colors.black,
                               ),
                             ),
-
-                            const Spacer(),
-
-                            Text(
-                              profile.email,
-                              style: const TextStyle(
-                                fontSize: 17,
-                                color: Colors.black,
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Text(
+                                profile.email,
+                                textAlign: TextAlign.end,
+                                softWrap: true,
+                                style: const TextStyle(
+                                  fontSize: 17,
+                                  color: Colors.black,
+                                ),
                               ),
                             ),
                           ],
                         ),
 
-                        Divider(height: 15, thickness: 1, color: Colors.grey),
+                        const Divider(height: 15, thickness: 1, color: Colors.grey),
 
-                        SizedBox(height: 15),
+                        const SizedBox(height: 15),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -275,9 +278,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               size: 26,
                               color: Color(0xFF45405A),
                             ),
-
                             const SizedBox(width: 10),
-
                             const Text(
                               "Phone",
                               style: TextStyle(
@@ -285,22 +286,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 color: Colors.black,
                               ),
                             ),
-
-                            const Spacer(),
-
-                            Text(
-                              profile.phone,
-                              style: const TextStyle(
-                                fontSize: 17,
-                                color: Colors.black,
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Text(
+                                profile.phone,
+                                textAlign: TextAlign.end,
+                                softWrap: true,
+                                style: const TextStyle(
+                                  fontSize: 17,
+                                  color: Colors.black,
+                                ),
                               ),
                             ),
                           ],
                         ),
 
-                        Divider(height: 15, thickness: 1, color: Colors.grey),
+                        const Divider(height: 15, thickness: 1, color: Colors.grey),
 
-                        SizedBox(height: 15),
+                        const SizedBox(height: 15),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -309,9 +312,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               size: 26,
                               color: Color(0xFF45405A),
                             ),
-
                             const SizedBox(width: 10),
-
                             const Text(
                               "Date of Birth",
                               style: TextStyle(
@@ -319,22 +320,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 color: Colors.black,
                               ),
                             ),
-
-                            const Spacer(),
-
-                            Text(
-                              profile.dob,
-                              style: const TextStyle(
-                                fontSize: 17,
-                                color: Colors.black,
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Text(
+                                profile.dob,
+                                textAlign: TextAlign.end,
+                                softWrap: true,
+                                style: const TextStyle(
+                                  fontSize: 17,
+                                  color: Colors.black,
+                                ),
                               ),
                             ),
                           ],
                         ),
 
-                        Divider(height: 15, thickness: 1, color: Colors.grey),
+                        const Divider(height: 15, thickness: 1, color: Colors.grey),
 
-                        SizedBox(height: 15),
+                        const SizedBox(height: 15),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -343,9 +346,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               size: 26,
                               color: Color(0xFF45405A),
                             ),
-
                             const SizedBox(width: 10),
-
                             const Text(
                               "Gender",
                               style: TextStyle(
@@ -353,22 +354,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 color: Colors.black,
                               ),
                             ),
-
-                            const Spacer(),
-
-                            Text(
-                              profile.gender,
-                              style: TextStyle(
-                                fontSize: 17,
-                                color: Colors.black,
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Text(
+                                profile.gender,
+                                textAlign: TextAlign.end,
+                                softWrap: true,
+                                style: const TextStyle(
+                                  fontSize: 17,
+                                  color: Colors.black,
+                                ),
                               ),
                             ),
                           ],
                         ),
 
-                        Divider(height: 15, thickness: 1, color: Colors.grey),
+                        const Divider(height: 15, thickness: 1, color: Colors.grey),
 
-                        SizedBox(height: 15),
+                        const SizedBox(height: 15),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -385,12 +388,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 color: Colors.black,
                               ),
                             ),
-                            const SizedBox(width: 16), // Spacer() ki jagah
+                            const SizedBox(width: 16),
                             Expanded(
                               child: Text(
                                 profile.college,
-                                textAlign: TextAlign
-                                    .end, // Right side align rakhne ke liye
+                                textAlign: TextAlign.end,
+                                softWrap: true,
                                 style: const TextStyle(
                                   fontSize: 17,
                                   color: Colors.black,
@@ -400,9 +403,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ],
                         ),
 
-                        Divider(height: 15, thickness: 1, color: Colors.grey),
+                        const Divider(height: 15, thickness: 1, color: Colors.grey),
 
-                        SizedBox(height: 15),
+                        const SizedBox(height: 15),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -411,9 +414,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               size: 26,
                               color: Color(0xFF45405A),
                             ),
-
                             const SizedBox(width: 10),
-
                             const Text(
                               "Course / Branch",
                               style: TextStyle(
@@ -421,22 +422,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 color: Colors.black,
                               ),
                             ),
-
-                            const Spacer(),
-
-                            Text(
-                              profile.course,
-                              style: TextStyle(
-                                fontSize: 17,
-                                color: Colors.black,
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Text(
+                                profile.course,
+                                textAlign: TextAlign.end,
+                                softWrap: true,
+                                style: const TextStyle(
+                                  fontSize: 17,
+                                  color: Colors.black,
+                                ),
                               ),
                             ),
                           ],
                         ),
 
-                        Divider(height: 15, thickness: 1, color: Colors.grey),
+                        const Divider(height: 15, thickness: 1, color: Colors.grey),
 
-                        SizedBox(height: 15),
+                        const SizedBox(height: 15),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -445,9 +448,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               size: 26,
                               color: Color(0xFF6548E8),
                             ),
-
                             const SizedBox(width: 10),
-
                             const Text(
                               "About",
                               style: TextStyle(
@@ -455,14 +456,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 color: Colors.black,
                               ),
                             ),
-
-                            const Spacer(),
-
-                            Text(
-                              profile.about,
-                              style: TextStyle(
-                                fontSize: 17,
-                                color: Colors.black,
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Text(
+                                profile.about,
+                                textAlign: TextAlign.end,
+                                softWrap: true,
+                                style: const TextStyle(
+                                  fontSize: 17,
+                                  color: Colors.black,
+                                ),
                               ),
                             ),
                           ],
@@ -471,7 +474,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                 ),
-                SizedBox(height: 15),
+                const SizedBox(height: 15),
                 Row(
                   children: [
                     Expanded(
@@ -519,20 +522,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               const SnackBar(content: Text("About App")),
                             );
                           },
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(
                               horizontal: 12,
                               vertical: 20,
                             ),
                             child: Row(
                               children: [
-                                const Icon(
+                                Icon(
                                   Icons.info_outline,
                                   size: 30,
                                   color: Color(0xFF6548E8),
                                 ),
-                                const SizedBox(width: 12),
-                                const Expanded(
+                                SizedBox(width: 12),
+                                Expanded(
                                   child: Text(
                                     "About App",
                                     style: TextStyle(
@@ -541,7 +544,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     ),
                                   ),
                                 ),
-                                const Icon(
+                                Icon(
                                   Icons.chevron_right,
                                   color: Colors.black54,
                                 ),
@@ -569,20 +572,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               const SnackBar(content: Text("Privacy & Data")),
                             );
                           },
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(
                               horizontal: 12,
                               vertical: 20,
                             ),
                             child: Row(
                               children: [
-                                const Icon(
+                                Icon(
                                   Icons.verified_user_outlined,
                                   size: 30,
                                   color: Color(0xFF6548E8),
                                 ),
-                                const SizedBox(width: 10),
-                                const Expanded(
+                                SizedBox(width: 10),
+                                Expanded(
                                   child: Text(
                                     "Privacy & Data",
                                     style: TextStyle(
@@ -591,7 +594,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     ),
                                   ),
                                 ),
-                                const Icon(
+                                Icon(
                                   Icons.chevron_right,
                                   color: Colors.black54,
                                 ),

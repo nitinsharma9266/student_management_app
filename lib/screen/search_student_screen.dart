@@ -103,3 +103,7 @@ class _SearchStudentScreenState extends State<SearchStudentScreen> {
     );
   }
 }
+
+extension on TextEditingController {
+  void dispose() {}
+}

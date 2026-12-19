@@ -1,4 +1,5 @@
 
+// ignore: depend_on_referenced_packages
 import 'package:flutter/material.dart';
 import '../models/student.dart';
 
@@ -404,5 +405,9 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
       ),
     );
   }
+}
+
+extension on TextEditingController {
+  void dispose() {}
 }
 

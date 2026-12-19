@@ -188,3 +188,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   }
 }
 
+extension on TextEditingController {
+  void dispose() {}
+}
+
